@@ -1,0 +1,32 @@
+{
+  "name": "playwright-mcp-ai-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-assisted browser automation framework using Microsoft's official Playwright MCP server with deterministic Playwright CI execution.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "ci": "npm run build && npm run test",
+    "mcp:playwright": "mcp-server-playwright --config config/playwright-mcp.config.json",
+    "serve:demo": "tsx src/demo-app/server.ts",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "test:ui": "playwright test --ui"
+  },
+  "keywords": [
+    "playwright",
+    "mcp",
+    "ai",
+    "automation",
+    "testing"
+  ],
+  "author": "David Le",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.43",
+    "@playwright/test": "^1.53.0",
+    "@types/node": "^22.15.30",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
